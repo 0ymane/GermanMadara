@@ -84,7 +84,6 @@ function createWindow() {
                 mainWindow?.loadURL("http://127.0.0.1:5173");
             }, 1000);
         });
-        mainWindow.webContents.openDevTools();
     }
 }
 electron_1.app.whenReady().then(createWindow);

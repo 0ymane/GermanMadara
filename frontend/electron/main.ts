@@ -35,6 +35,67 @@ async function fetchHealth(port: number, secret: string): Promise<FetchHealthRes
   }
 }
 
+async function fetchSources(port: number, secret: string): Promise<any[]> {
+  try {
+    const res = await fetch(`http://127.0.0.1:${port}/api/sources`, {
+      headers: { Authorization: `Bearer ${secret}` },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) {
+      return [];
+    }
+    const data = await res.json();
+    return data as any[];
+  } catch (err: any) {
+    return [];
+  }
+}
+
+async function fetchOpportunities(port: number, secret: string): Promise<any[]> {
+  try {
+    const res = await fetch(`http://127.0.0.1:${port}/api/opportunities`, {
+      headers: { Authorization: `Bearer ${secret}` },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) {
+      return [];
+    }
+    const data = await res.json();
+    return data as any[];
+  } catch (err: any) {
+    return [];
+  }
+}
+
+async function fetchScrapeTrigger(port: number, secret: string, query: any) {
+  try {
+    const res = await fetch(`http://127.0.0.1:${port}/api/scrape`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${secret}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(query),
+    });
+    if (!res.ok) throw new Error("Failed to trigger scrape");
+    return await res.json();
+  } catch (err: any) {
+    throw err;
+  }
+}
+
+async function fetchScrapeStatus(port: number, secret: string, jobId: string) {
+  try {
+    const res = await fetch(`http://127.0.0.1:${port}/api/scrape/${jobId}`, {
+      headers: { Authorization: `Bearer ${secret}` },
+    });
+    if (!res.ok) throw new Error("Failed to fetch scrape status");
+    return await res.json();
+  } catch (err: any) {
+    throw err;
+  }
+}
+
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 800,
@@ -88,3 +149,19 @@ ipcMain.handle("backend:health", async (_, port: number) => {
 });
 
 ipcMain.handle("backend:status", () => currentStatus);
+
+ipcMain.handle("backend:sources", async (_, port: number) => {
+  return fetchSources(port, secret);
+});
+
+ipcMain.handle("backend:opportunities", async (_, port: number) => {
+  return fetchOpportunities(port, secret);
+});
+
+ipcMain.handle("backend:scrape:trigger", async (_, port: number, query: any) => {
+  return fetchScrapeTrigger(port, secret, query);
+});
+
+ipcMain.handle("backend:scrape:status", async (_, port: number, jobId: string) => {
+  return fetchScrapeStatus(port, secret, jobId);
+});

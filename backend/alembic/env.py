@@ -2,12 +2,12 @@ import asyncio
 import os
 from logging.config import fileConfig
 
-from alembic import context
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from ausbildung_automator.models.base import Base
 # Import all models to ensure they are registered with Base.metadata
 import ausbildung_automator.models  # noqa
+from alembic import context
+from ausbildung_automator.models.base import Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -37,7 +37,7 @@ def run_migrations_offline() -> None:
     url = os.environ.get("AUSBILDUNG_DB_URL")
     if not url:
         raise ValueError("AUSBILDUNG_DB_URL environment variable must be set")
-        
+
     context.configure(
         url=url,
         target_metadata=target_metadata,

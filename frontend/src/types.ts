@@ -24,6 +24,44 @@ export const DEAD_POLL_THRESHOLD = 3;
 
 export type FetchHealthResult = { ok: true; data: HealthReport } | { ok: false; error: string };
 
+export interface Source {
+  id: string;
+  name: string;
+  health_status: "ok" | "timeout" | "error";
+  last_check: string | null;
+}
+
+export interface ScrapeQuery {
+  job_title: string;
+  city: string;
+  radius_km?: number;
+}
+
+export interface ScrapeJobStatus {
+  status: "pending" | "running" | "completed" | "failed" | "interrupted";
+  items_found: number | null;
+  error_message: string | null;
+}
+
+export interface Opportunity {
+  id: string;
+  title: string;
+  company: string;
+  city: string;
+  salary_formatted: string;
+  salary_amount: number;
+  posted_date: string | null;
+  start_date: string | null;
+  match_score: number;
+  source: string;
+  source_label: string;
+  tags: string[];
+  isFavorite?: boolean;
+  description: string;
+  requirements: string[];
+  source_url: string;
+}
+
 declare global {
   interface Window {
     backend: {
@@ -31,6 +69,10 @@ declare global {
       health: (port: number) => Promise<FetchHealthResult>;
       status: () => Promise<BackendStatus>;
       onStatusChange: (cb: (status: BackendStatus) => void) => void;
+      sources: (port: number) => Promise<Source[]>;
+      opportunities: (port: number) => Promise<Opportunity[]>;
+      scrapeTrigger: (port: number, query: ScrapeQuery) => Promise<{ scrape_job_id: string }>;
+      scrapeStatus: (port: number, jobId: string) => Promise<ScrapeJobStatus>;
     };
   }
 }

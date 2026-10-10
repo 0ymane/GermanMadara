@@ -40,7 +40,8 @@ async def test_sources_columns(db_engine):
 async def test_opportunities_columns(db_engine):
     await _assert_columns(db_engine, "opportunities", {
         "id", "source_id", "title", "company_name", "city",
-        "source_url", "raw_payload", "scraped_at"
+        "zip", "salary_min", "salary_max", "contract_duration",
+        "source_url", "raw_payload", "scraped_at", "last_seen_at"
     })
 
 async def test_scrape_jobs_columns(db_engine):
@@ -115,8 +116,8 @@ async def test_usage_limits_columns(db_engine):
 
 async def test_audit_events_insert_succeeds(db_session):
     await db_session.execute(text(
-        "INSERT INTO audit_events (id, event_type, entity_type, entity_id, actor) "
-        "VALUES ('id1', 'CREATE', 'user', 'user1', 'system')"
+        "INSERT INTO audit_events (id, event_type, entity_type, entity_id, actor, metadata) "
+        "VALUES ('id1', 'CREATE', 'user', 'user1', 'system', '{}')"
     ))
     await db_session.commit()
 
@@ -126,8 +127,8 @@ async def test_audit_events_insert_succeeds(db_session):
 
 async def test_audit_events_update_blocked(db_session):
     await db_session.execute(text(
-        "INSERT INTO audit_events (id, event_type, entity_type, entity_id, actor) "
-        "VALUES ('id2', 'CREATE', 'user', 'user1', 'system')"
+        "INSERT INTO audit_events (id, event_type, entity_type, entity_id, actor, metadata) "
+        "VALUES ('id2', 'CREATE', 'user', 'user1', 'system', '{}')"
     ))
     await db_session.commit()
 
@@ -138,8 +139,8 @@ async def test_audit_events_update_blocked(db_session):
 
 async def test_audit_events_delete_blocked(db_session):
     await db_session.execute(text(
-        "INSERT INTO audit_events (id, event_type, entity_type, entity_id, actor) "
-        "VALUES ('id3', 'CREATE', 'user', 'user1', 'system')"
+        "INSERT INTO audit_events (id, event_type, entity_type, entity_id, actor, metadata) "
+        "VALUES ('id3', 'CREATE', 'user', 'user1', 'system', '{}')"
     ))
     await db_session.commit()
 
@@ -236,8 +237,8 @@ async def test_wal_mode_active(db_engine):
 async def test_audit_event_garbage_entity_id_does_not_crash(db_session):
     # Polymorphic ID that points nowhere
     await db_session.execute(text(
-        "INSERT INTO audit_events (id, event_type, entity_type, entity_id, actor) "
-        "VALUES ('id99', 'UPDATE', 'doesnt_exist', 'bogus99', 'system')"
+        "INSERT INTO audit_events (id, event_type, entity_type, entity_id, actor, metadata) "
+        "VALUES ('id99', 'UPDATE', 'doesnt_exist', 'bogus99', 'system', '{}')"
     ))
     await db_session.commit()
 

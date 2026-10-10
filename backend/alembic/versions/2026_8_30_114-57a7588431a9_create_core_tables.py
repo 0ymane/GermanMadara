@@ -5,17 +5,17 @@ Revises:
 Create Date: 2026-08-30 01:14:18.544006
 
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = '57a7588431a9'
-down_revision: Union[str, None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = None
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
@@ -198,7 +198,7 @@ def downgrade() -> None:
     # Drop append-only triggers for audit_events
     op.execute("DROP TRIGGER IF EXISTS audit_events_no_update")
     op.execute("DROP TRIGGER IF EXISTS audit_events_no_delete")
-    
+
     op.drop_table('status_history')
     op.drop_table('cover_letters')
     op.drop_table('correspondence')

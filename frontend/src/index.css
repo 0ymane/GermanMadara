@@ -1,88 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Backgrounds — refined depth-stepping dark scale */
+  --color-app: #12141c;
+  --color-sidebar: #181b24;
+  --color-content: #1d212d;
+  --color-panel: #232736;
+  --color-panel-hover: #292e3f;
+
+  /* Primary Action */
+  --color-primary: #2563eb;
+  --color-primary-hover: #3b82f6;
+  --color-primary-active: #1d4ed8;
+
+  /* Semantic Status */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Text */
+  --color-text-primary: #f4f4f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-disabled: #52525b;
+
+  /* Borders */
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  /* Fonts */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --overlay-scrim: rgba(10, 11, 16, 0.75);
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
+  @apply bg-[#12141c] text-zinc-100 overflow-hidden font-sans antialiased;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background-color: #0f172a;
-  color: #f8fafc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
+  padding: 0;
+  user-select: none;
 }
 
-.container {
-  background-color: #1e293b;
-  border-radius: 12px;
-  padding: 32px;
-  max-width: 600px;
-  width: 100%;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-  border: 1px solid #334155;
+/* Custom Sleek Dark Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-h1 {
-  margin-top: 0;
-  font-size: 24px;
-  color: #e2e8f0;
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-pre {
-  background-color: #0f172a;
-  padding: 16px;
-  border-radius: 6px;
-  overflow-x: auto;
-  font-size: 14px;
-  color: #fb7185;
-  border: 1px solid #334155;
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
 }
 
-button {
-  background-color: #3b82f6;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 14px;
-  transition: background-color 0.2s;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
-button:hover {
-  background-color: #2563eb;
-}
-
-.status-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.status-card {
-  background-color: #0f172a;
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px solid #334155;
-}
-
-.status-label {
-  font-size: 12px;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.status-value {
-  font-size: 18px;
-  font-weight: 600;
-  margin-top: 4px;
-  color: #e2e8f0;
-}
-
-.status-value.success {
-  color: #4ade80;
+::selection {
+  background: rgba(37, 99, 235, 0.4);
+  color: #ffffff;
 }

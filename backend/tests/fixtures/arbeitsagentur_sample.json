@@ -1,0 +1,39 @@
+{
+  "maxErgebnisse": 500,
+  "ergebnisliste": [
+    {
+      "referenznummer": "10000-1198539074-S",
+      "stellenangebotsTitel": "Fachinformatiker/in - Anwendungsentwicklung",
+      "firma": "Tech Corp GmbH",
+      "stellenlokationen": [
+        {
+          "adresse": {
+            "ort": "Berlin",
+            "plz": "10115",
+            "region": "Berlin"
+          }
+        }
+      ],
+      "gehaltsspanneVon": 28000,
+      "gehaltsspanneBis": 35000,
+      "vertragsdauer": "unbefristet",
+      "aktuelleVeroeffentlichungsdatum": "2023-01-01T00:00:00Z"
+    },
+    {
+      "referenznummer": "10000-1198539075-S",
+      "stellenangebotsTitel": "Fachinformatiker/in - Systemintegration",
+      "firma": "Sys Admin Corp",
+      "stellenlokationen": [
+        {
+          "adresse": {
+            "ort": "München",
+            "plz": "80331",
+            "region": "Bayern"
+          }
+        }
+      ],
+      "vertragsdauer": "befristet für 3 Jahre",
+      "aktuelleVeroeffentlichungsdatum": "2023-01-02T00:00:00Z"
+    }
+  ]
+}
